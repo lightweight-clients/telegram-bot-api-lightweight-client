@@ -77,6 +77,30 @@ export type WebhookInfo = {
 };
 
 /**
+ * This object contains full information about the bot itself.
+ */
+export type BotFullInfo = {
+  id: number;
+  is_bot: boolean;
+  first_name: string;
+  username?: string;
+  active_usernames?: Array<string>;
+  can_join_groups: boolean;
+  can_read_all_group_messages: boolean;
+  supports_guest_queries: boolean;
+  supports_inline_queries: boolean;
+  inline_query_placeholder?: string;
+  needs_inline_query_location: boolean;
+  can_connect_to_business: boolean;
+  has_main_web_app: boolean;
+  has_topics_enabled: boolean;
+  allows_users_to_create_topics: boolean;
+  has_topic_sidebar: boolean;
+  can_manage_bots: boolean;
+  supports_join_request_queries: boolean;
+};
+
+/**
  * This object represents a Telegram user or bot.
  */
 export type User = {
@@ -88,16 +112,6 @@ export type User = {
   language_code?: string;
   is_premium?: boolean;
   added_to_attachment_menu?: boolean;
-  can_join_groups?: boolean;
-  can_read_all_group_messages?: boolean;
-  supports_guest_queries?: boolean;
-  supports_inline_queries?: boolean;
-  can_connect_to_business?: boolean;
-  has_main_web_app?: boolean;
-  has_topics_enabled?: boolean;
-  allows_users_to_create_topics?: boolean;
-  can_manage_bots?: boolean;
-  supports_join_request_queries?: boolean;
 };
 
 /**
@@ -401,6 +415,9 @@ export type ReplyParameters = {
   poll_option_id?: string;
 };
 
+/**
+ * Describes the parameters of an ephemeral message to be sent.
+ */
 export type EphemeralMessageParameters = {
   receiver_user_id?: number;
   callback_query_id?: string;
@@ -1091,14 +1108,14 @@ export type ForumTopicReopened = {
 };
 
 /**
- * This object represents a service message about General forum topic hidden in the chat. Currently holds no information.
+ * This object represents a service message about the General forum topic hidden in the chat. Currently holds no information.
  */
 export type GeneralForumTopicHidden = {
   [key: string]: unknown;
 };
 
 /**
- * This object represents a service message about General forum topic unhidden in the chat. Currently holds no information.
+ * This object represents a service message about the General forum topic unhidden in the chat. Currently holds no information.
  */
 export type GeneralForumTopicUnhidden = {
   [key: string]: unknown;
@@ -1135,12 +1152,13 @@ export type ChatShared = {
 };
 
 /**
- * This object represents a service message about a user allowing a bot to write messages after adding it to the attachment menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess.
+ * This object represents a service message about a user allowing a bot to write messages after adding it to the attachment menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess, or about a user being invited to the private chat with the bot by the owner of the bot.
  */
 export type WriteAccessAllowed = {
   from_request?: boolean;
   web_app_name?: string;
   from_attachment_menu?: boolean;
+  inviter?: User;
 };
 
 /**
@@ -1341,7 +1359,7 @@ export type DirectMessagesTopic = {
 };
 
 /**
- * This object represent a user's profile pictures.
+ * This object represents a user's profile pictures.
  */
 export type UserProfilePhotos = {
   total_count: number;
@@ -1416,7 +1434,7 @@ export type KeyboardButtonRequestUsers = {
 };
 
 /**
- * This object defines the criteria used to request a suitable chat. Information about the selected chat will be shared with the bot when the corresponding button is pressed. The bot will be granted requested rights in the chat if appropriate. More about requesting chats ».
+ * This object defines the criteria used to request a suitable chat. Information about the selected chat will be shared with the bot when the corresponding button is pressed. The bot will be granted the requested rights in the chat if appropriate. More about requesting chats ».
  */
 export type KeyboardButtonRequestChat = {
   request_id: number;
@@ -1442,7 +1460,7 @@ export type KeyboardButtonRequestManagedBot = {
 };
 
 /**
- * This object represents type of a poll, which is allowed to be created and sent when the corresponding button is pressed.
+ * This object represents the type of a poll, which is allowed to be created and sent when the corresponding button is pressed.
  */
 export type KeyboardButtonPollType = {
   type?: string;
@@ -1520,7 +1538,7 @@ export type DisabledButton = {
 };
 
 /**
- * This object represents an incoming callback query from a callback button in an inline keyboard. If the button that originated the query was attached to a message sent by the bot, the field message will be present. If the button was attached to a message sent via the bot (in inline mode), the field inline_message_id will be present. Exactly one of the fields data or game_short_name will be present.
+ * This object represents an incoming callback query from a callback button in an inline keyboard or in a rich message. If the button that originated the query belongs to a message sent by the bot, the field message will be present, unless the field inline_message_id is used instead as specified by the parameter callback_query_mode of the method setMySettings. If the button belongs to a message sent via the bot (in inline mode), the field inline_message_id will be present. Exactly one of the fields data or game_short_name will be present.
  */
 export type CallbackQuery = {
   id: string;
@@ -1604,7 +1622,7 @@ export type SharedWidgetQuery = {
 };
 
 /**
- * Upon receiving a message with this object, Telegram clients will display a reply interface to the user (act as if the user has selected the bot's message and tapped 'Reply'). This can be extremely useful if you want to create user-friendly step-by-step interfaces without having to sacrifice privacy mode. Not supported in channels and for messages sent on behalf of a user account.
+ * Upon receiving a message with this object, Telegram clients will display a reply interface to the user (act as if the user has selected the bot's message and tapped 'Reply'). This can be extremely useful if you want to create user-friendly step-by-step interfaces without having to sacrifice privacy mode. Not supported in channels and for messages sent on behalf of a business account.
  */
 export type ForceReply = {
   force_reply: boolean;
@@ -1866,7 +1884,7 @@ export type BusinessOpeningHours = {
 };
 
 /**
- * This object describes the rating of a user based on their Telegram Star spendings.
+ * This object describes the rating of a user based on their Telegram Star spending.
  */
 export type UserRating = {
   level: number;
@@ -2169,7 +2187,7 @@ export type Gift = {
 };
 
 /**
- * This object represent a list of gifts.
+ * This object represents a list of gifts.
  */
 export type Gifts = {
   gifts: Array<Gift>;
@@ -3396,11 +3414,11 @@ export type RichBlockBlockQuotation = {
 };
 
 /**
- * A block quotation, corresponding to the HTML tag <blockquote> with custom attribute "expandable".
+ * A block quotation, corresponding to the HTML tag <blockquote> with the custom attribute "expandable".
  */
 export type RichBlockExpandableBlockQuotation = {
   type: string;
-  text: RichText;
+  blocks: Array<RichBlock>;
   credit?: RichText;
 };
 
@@ -3532,7 +3550,7 @@ export type RichBlockVoiceNote = {
 };
 
 /**
- * A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft, therefore it can't be received in messages. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.
+ * A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft; therefore, it can't be received in messages. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.
  */
 export type RichBlockThinking = {
   type: string;
@@ -3654,11 +3672,11 @@ export type InputRichBlockBlockQuotation = {
 };
 
 /**
- * A block quotation, corresponding to the HTML tag <blockquote> with custom attribute "expandable".
+ * A block quotation, corresponding to the HTML tag <blockquote> with the custom attribute "expandable".
  */
 export type InputRichBlockExpandableBlockQuotation = {
   type: string;
-  text: RichText;
+  blocks: Array<InputRichBlock>;
   credit?: RichText;
 };
 
@@ -3787,7 +3805,7 @@ export type InputRichBlockVoiceNote = {
 };
 
 /**
- * A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft, therefore it can't be received in messages. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.
+ * A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft; therefore, it can't be received in messages. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.
  */
 export type InputRichBlockThinking = {
   type: string;
@@ -3857,7 +3875,7 @@ export type InlineQueryResultArticle = {
 };
 
 /**
- * Represents a link to a photo. By default, this photo will be sent by the user with optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the photo.
+ * Represents a link to a photo. By default, this photo will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the photo.
  */
 export type InlineQueryResultPhoto = {
   type: string;
@@ -3877,7 +3895,7 @@ export type InlineQueryResultPhoto = {
 };
 
 /**
- * Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.
+ * Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.
  */
 export type InlineQueryResultGif = {
   type: string;
@@ -3898,7 +3916,7 @@ export type InlineQueryResultGif = {
 };
 
 /**
- * Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.
+ * Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.
  */
 export type InlineQueryResultMpeg4Gif = {
   type: string;
@@ -3958,7 +3976,7 @@ export type InlineQueryResultAudio = {
 };
 
 /**
- * Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the the voice message.
+ * Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the voice message.
  */
 export type InlineQueryResultVoice = {
   type: string;
@@ -4079,7 +4097,7 @@ export type InlineQueryResultCachedPhoto = {
 };
 
 /**
- * Represents a link to an animated GIF file stored on the Telegram servers. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with specified content instead of the animation.
+ * Represents a link to an animated GIF file stored on the Telegram servers. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.
  */
 export type InlineQueryResultCachedGif = {
   type: string;
@@ -4639,7 +4657,7 @@ export type PassportElementErrorFrontSide = {
 };
 
 /**
- * Represents an issue with the reverse side of a document. The error is considered resolved when the file with reverse side of the document changes.
+ * Represents an issue with the reverse side of a document. The error is considered resolved when the file with the reverse side of the document changes.
  */
 export type PassportElementErrorReverseSide = {
   source: string;
@@ -4689,7 +4707,7 @@ export type PassportElementErrorTranslationFile = {
 };
 
 /**
- * Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation change.
+ * Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation changes.
  */
 export type PassportElementErrorTranslationFiles = {
   source: string;
@@ -4709,7 +4727,7 @@ export type PassportElementErrorUnspecified = {
 };
 
 /**
- * This object represents a game. Use BotFather to create and edit games, their short names will act as unique identifiers.
+ * This object represents a game. Use BotFather to create and edit games; their short names will act as unique identifiers.
  */
 export type Game = {
   title: string;
@@ -5032,7 +5050,7 @@ export type PostGetMeResponses = {
    * Request was successful, the result is returned.
    */
   200: Success & {
-    result?: User;
+    result?: BotFullInfo;
   };
 };
 
@@ -10816,6 +10834,79 @@ export type PostSetManagedBotAccessSettingsResponses = {
 
 export type PostSetManagedBotAccessSettingsResponse =
   PostSetManagedBotAccessSettingsResponses[keyof PostSetManagedBotAccessSettingsResponses];
+
+export type PostSetMySettingsData = {
+  body?: {
+    supports_inline_queries?: boolean;
+    inline_query_placeholder?: string;
+    needs_inline_query_location?: boolean;
+    inline_feedback_share_denominator?: number;
+    can_join_groups?: boolean;
+    can_read_all_group_messages?: boolean;
+    can_connect_to_business?: boolean;
+    can_manage_bots?: boolean;
+    supports_guest_queries?: boolean;
+    supports_join_request_queries?: boolean;
+    has_topics_enabled?: boolean;
+    allows_users_to_create_topics?: boolean;
+    has_topic_sidebar?: boolean;
+    can_communicate_with_bots?: boolean;
+    callback_query_mode?: string;
+  };
+  path?: never;
+  query?: never;
+  url: '/setMySettings';
+};
+
+export type PostSetMySettingsErrors = {
+  /**
+   * Bad request, you have provided malformed data.
+   */
+  400: _Error;
+  /**
+   * The authorization token is invalid or it has been revoked.
+   */
+  401: _Error;
+  /**
+   * This action is forbidden.
+   */
+  403: _Error;
+  /**
+   * The specified resource was not found.
+   */
+  404: _Error;
+  /**
+   * There is a conflict with another instance using webhook or polling.
+   */
+  409: _Error;
+  /**
+   * You're doing too many requests, retry after a while.
+   */
+  429: _Error;
+  /**
+   * The bot API is experiencing some issues, try again later.
+   */
+  '5XX': _Error;
+  /**
+   * An unknown error occurred.
+   */
+  default: _Error;
+};
+
+export type PostSetMySettingsError =
+  PostSetMySettingsErrors[keyof PostSetMySettingsErrors];
+
+export type PostSetMySettingsResponses = {
+  /**
+   * Request was successful, the result is returned.
+   */
+  200: Success & {
+    result?: boolean;
+  };
+};
+
+export type PostSetMySettingsResponse =
+  PostSetMySettingsResponses[keyof PostSetMySettingsResponses];
 
 export type PostSetMyCommandsData = {
   body: {
