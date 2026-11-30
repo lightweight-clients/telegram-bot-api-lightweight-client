@@ -586,6 +586,11 @@ export type SetManagedBotAccessSettingsResponse =
 export type SetManagedBotAccessSettingsOkResponse =
   types.PostSetManagedBotAccessSettingsResponses['200'];
 
+// Types for /setMySettings
+export type SetMySettingsData = types.PostSetMySettingsData['body'];
+export type SetMySettingsResponse = types.PostSetMySettingsResponse;
+export type SetMySettingsOkResponse = types.PostSetMySettingsResponses['200'];
+
 // Types for /setMyCommands
 export type SetMyCommandsData = types.PostSetMyCommandsData['body'];
 export type SetMyCommandsResponse = types.PostSetMyCommandsResponse;
