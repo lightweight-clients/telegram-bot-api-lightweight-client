@@ -54,7 +54,7 @@
     "@biomejs/biome": "2.5.4",
     "@types/node": "^26.1.1",
     "knip": "^6.27.0",
-    "npm-check-updates": "^22.2.9",
+    "npm-check-updates": "^23.0.0",
     "npm-run-all2": "^9.0.2",
     "typescript": "^6.0.3",
     "vitest": "^4.1.10"
